@@ -1,14 +1,36 @@
-const en={skip:'Skip to content',play:'Play on web',genre:'CAT MERGE PUZZLE',heroTitle:'Merge cats.<br>Clear a level.',heroBody:'Match the numbers. Make the target cat.<br>A little puzzle to figure out, one move at a time.',start:'Play a level',explore:'Take a look',availability:'Play now on web · iPhone & iPad app in preparation',goal:'THIS TARGET <b>128</b>',fact1:'20 puzzle levels',fact2:'11 different cats',fact3:'No account needed',goalTag:'A TARGET FOR EVERY LEVEL',goalTitle:'You know what<br>you’re working towards.',goalBody:'32, 64, 128. Every level has a target cat. Try the same starting board again, plan around blocked cells, and keep an eye on the next cats.',levelsCaption:'One star is enough to unlock the next level.',assistTag:'HINT · UNDO · SWAP',assistTitle:'A little help<br>when you get stuck.',assistBody:'A hint from your current board, a move to take back, or two cats to swap. Pick a little help when you need it.',hintLabel:'Hint',hintDesc:'Find a direction that leads to a solution.',undoLabel:'Undo',undoDesc:'One free undo on every attempt.',swapLabel:'Swap',swapDesc:'Switch two cats with different numbers.',starsTag:'GO FOR THREE STARS',starsTitle:'Solved it!<br>In how many moves?',starsBody:'Return to a level and try solving it in fewer moves. Clear level 5 to unlock a different daily puzzle.',catsTag:'YOUR CAT COLLECTION',catsTitle:'Eleven cats to meet.',catsBody:'Spotted, ginger, or all black.<br>Play classic mode to merge your way to 2048 and fill your collection.',faqTitle:'Before you play',q1:'Do I need an account?',a1:'No account needed. Progress and cats are saved on the device you use. Changing devices, uninstalling, or clearing browser data removes that local progress.',q2:'Is there a timer or move limit?',a2:'Take your time. Fewer moves earn more stars, but one star unlocks the next level. All 20 levels have a solution without items.',q3:'How do items and ads work?',a3:'Start with 3 hints and 2 swaps. Each attempt has one free undo. The app includes banner ads and optional rewarded ads. When an item is empty, complete an available reward ad to refill one use.',ctaTitle:'Ready for your first level?',ctaNote:'Open your browser. Start playing.',privacy:'Privacy',support:'Support'};
-const nodes=[...document.querySelectorAll('[data-i18n]')],ko=Object.fromEntries(nodes.map(n=>[n.dataset.i18n,n.innerHTML]));
-const alts={game:{ko:'레벨 15에서 128 고양이를 만드는 실제 게임 화면',en:'Actual level 15 gameplay with a target of 128'},levels:{ko:'별 기록과 오늘의 퍼즐이 보이는 레벨 목록',en:'The 20-level list with star records and daily puzzle'},hint:{ko:'현재 판에서 왼쪽으로 밀도록 알려주는 힌트 화면',en:'A hint from the current game board'},clear:{ko:'별 세 개로 레벨 15를 클리어한 화면',en:'Level 15 cleared with three stars'}};
-function setLanguage(lang){
- const copy=lang==='en'?en:ko;document.documentElement.lang=lang;nodes.forEach(n=>n.innerHTML=copy[n.dataset.i18n]);
- document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- document.querySelectorAll('[data-screen]').forEach(img=>{img.src=`./assets/${img.dataset.screen}-${lang}.webp`;img.alt=alts[img.dataset.screen][lang];});
- const title=lang==='en'?'Loafmew · Cat Merge Puzzle':'Loafmew · 고양이 합치기 퍼즐';
- const description=lang==='en'?'Merge matching cats and clear 20 puzzle levels. Plan ahead, get a hint, collect stars and try a daily puzzle. Play Loafmew on the web.':'같은 고양이를 합쳐 한 판씩 클리어. 20개의 레벨, 힌트와 별 모으기, 오늘의 퍼즐이 있는 Loafmew를 웹에서 플레이하세요.';
- document.title=title;document.querySelector('meta[name=description]').content=description;document.querySelector('meta[property="og:title"]').content=title;document.querySelector('meta[property="og:description"]').content=description;
+import {canonicalLocale} from './locales/locale.mjs';
+
+/** Keep locale in the path while preserving campaign parameters and anchors. */
+export function localePageUrl(baseHref,locale,currentHref=baseHref){
+ const selected=canonicalLocale(locale)||'ko';
+ const destination=new URL(selected==='ko'?'./':`./${selected}/`,baseHref);
+ const current=new URL(currentHref);
+ destination.search=current.search;
+ destination.searchParams.delete('lang');
+ destination.hash=current.hash;
+ return destination.href;
 }
-for(let i=0;i<11;i++){const el=document.createElement('span');el.innerHTML=`<img src="./assets/cat-${i}.webp" width="114" height="67" alt="${2**(i+1)}" loading="lazy"><small>${2**(i+1)}</small>`;document.querySelector('.cat-gallery').append(el);}
-document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.lang;setLanguage(lang);const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);}));
-setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'ko');
+
+export function localeForPage(href,baseHref){
+ const url=new URL(href),base=new URL(baseHref);
+ const query=canonicalLocale(url.searchParams.get('lang'));
+ const relative=url.pathname.startsWith(base.pathname)?url.pathname.slice(base.pathname.length):'';
+ return query||canonicalLocale(relative.split('/')[0])||'ko';
+}
+
+export function gameUrlForLocale(locale){return `/loafmew/?lang=${canonicalLocale(locale)||'ko'}`;}
+
+if(globalThis.document){
+ const baseHref=new URL('./',import.meta.url).href;
+ const selected=localeForPage(location.href,baseHref);
+ const documentLocale=canonicalLocale(document.documentElement.lang)||'ko';
+ // Historical ?lang= links resolve to the same crawlable pages as the picker.
+ if(selected!==documentLocale){
+  location.replace(localePageUrl(baseHref,selected,location.href));
+ }else{
+  document.querySelector('#site-language')?.addEventListener('change',event=>{
+   location.assign(localePageUrl(baseHref,event.target.value,location.href));
+  });
+  document.querySelectorAll('a[href^="/loafmew/?lang="]').forEach(link=>{link.href=gameUrlForLocale(selected);});
+ }
+}
