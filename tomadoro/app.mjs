@@ -9,7 +9,6 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const harvests = new Map();
   const dial = $('#tomato-dial');
   const range = $('#duration');
-  const art = $('.tomato-illustration');
   const motionPreference = win.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
   let mode = 'focus', tag = 'study', lastTag = '', locale = 'ko', calendarDate = '';
   let gesture = null;
@@ -52,12 +51,6 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     }
   }
 
-  function paintDial(value) {
-    renderScale(value);
-    art.style.setProperty('--dial-yaw', `${(value - 25) * .85}deg`);
-    art.style.setProperty('--dial-roll', `${(value - 25) * .14}deg`);
-  }
-
   function stopDialAnimation() {
     if (dialFrame) win.cancelAnimationFrame?.(dialFrame);
     dialFrame = 0; previousFrame = 0; dialVelocity = 0;
@@ -70,16 +63,16 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     dialValue += dialVelocity * dt;
     const settled = Math.abs(dialTarget - dialValue) < .003 && Math.abs(dialVelocity) < .015;
     if (settled) { dialValue = dialTarget; dialVelocity = 0; previousFrame = 0; }
-    paintDial(dialValue);
+    renderScale(dialValue);
     dialFrame = settled ? 0 : win.requestAnimationFrame(animateDial);
   }
 
   function updateDial(value) {
     dialTarget = Math.min(60, Math.max(0, value));
     if (!win.requestAnimationFrame || motionPreference.matches) {
-      stopDialAnimation(); dialValue = dialTarget; paintDial(dialValue); return;
+      stopDialAnimation(); dialValue = dialTarget; renderScale(dialValue); return;
     }
-    if (!scaleMarks) { dialValue = dialTarget; paintDial(dialValue); }
+    if (!scaleMarks) { dialValue = dialTarget; renderScale(dialValue); }
     if (!dialFrame && Math.abs(dialTarget - dialValue) > .003) dialFrame = win.requestAnimationFrame(animateDial);
   }
 
