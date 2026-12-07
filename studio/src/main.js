@@ -15,12 +15,27 @@ if (!reduced) {
   if (thumb) gsap.fromTo(thumb, { rotate: -3, y: 12 }, { rotate: 5, y: 0, ease: 'none', scrollTrigger: { trigger: thumb, start: 'top bottom', end: 'bottom center', scrub: .5 } });
   const capture = document.querySelector('.capture-main');
   if (capture) gsap.fromTo(capture, { rotate: -10, y: 45 }, { rotate: -3, y: 0, ease: 'none', scrollTrigger: { trigger: capture, start: 'top bottom', end: 'center center', scrub: .7 } });
-  const row = document.querySelector('[data-preview="zencut"]');
   const preview = document.querySelector('.hover-preview');
-  if (row && preview && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    row.addEventListener('pointerenter', e => { preview.style.left = `${e.clientX + 100}px`; preview.style.top = `${e.clientY}px`; preview.style.visibility = 'visible'; animate(preview, { opacity: 1, scale: 1 }, { duration: .2 }); });
-    row.addEventListener('pointermove', e => { animate(preview, { left: e.clientX + 100, top: e.clientY }, { type: spring, stiffness: 220, damping: 30 }); });
-    row.addEventListener('pointerleave', () => { animate(preview, { opacity: 0, scale: .94 }, { duration: .18 }).then(() => { preview.style.visibility = 'hidden'; }); });
+  if (preview && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const image = preview.querySelector('img');
+    const caption = preview.querySelector('span');
+    let activeRow = null;
+    document.querySelectorAll('.app-row[href][data-preview]').forEach(row => {
+      const icon = row.querySelector('.app-icon img');
+      if (!icon) return;
+      row.addEventListener('pointerenter', e => {
+        activeRow = row;
+        image.src = icon.currentSrc || icon.src;
+        caption.textContent = `${row.querySelector('.app-name').textContent.trim().toUpperCase()} / ${row.querySelector('.app-number').textContent.trim()}`;
+        preview.style.left = `${e.clientX + 100}px`; preview.style.top = `${e.clientY}px`; preview.style.visibility = 'visible';
+        animate(preview, { opacity: 1, scale: 1 }, { duration: .2 });
+      });
+      row.addEventListener('pointermove', e => { animate(preview, { left: e.clientX + 100, top: e.clientY }, { type: spring, stiffness: 220, damping: 30 }); });
+      row.addEventListener('pointerleave', () => {
+        activeRow = null;
+        animate(preview, { opacity: 0, scale: .94 }, { duration: .18 }).then(() => { if (!activeRow) preview.style.visibility = 'hidden'; });
+      });
+    });
   }
   document.querySelectorAll('.app-row[href]').forEach(item => {
     const icon = item.querySelector('.app-icon');
