@@ -54,7 +54,6 @@
 .marquee-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid #dcc6b0;border-radius:50%;background:#fff2e4;color:var(--ink)}
 .marquee-control-symbol{width:10px;height:12px;border-inline:3px solid currentColor}
 .marquee-toggle[aria-pressed="true"] .marquee-control-symbol{width:0;height:0;border:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor;margin-left:2px}
-@media(hover:hover) and (pointer:fine){.rhythm-strip:hover .marquee-track{animation-play-state:paused}}
 @keyframes ribbon-left{to{transform:translateX(-50%)}}
 
 /* Fixed square controls do not compress into ellipses in flex layouts. */
