@@ -1,5 +1,5 @@
 import { createTimer } from './timer.mjs';
-import { languages, translate } from './messages.mjs?v=2';
+import { languages, translate } from './messages.mjs?v=3';
 
 export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const $ = selector => doc.querySelector(selector);
@@ -8,7 +8,6 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const widgets = createTimer(25, now);
   const harvests = new Map();
   const dial = $('#tomato-dial');
-  const range = $('#duration');
   const motionPreference = win.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
   let mode = 'focus', tag = 'study', lastTag = '', locale = 'ko', calendarDate = '';
   let gesture = null;
@@ -91,14 +90,10 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     $('.timer-desk').classList.toggle('is-running', hero.running);
     const status = hero.running ? 'running' : hero.locked ? 'paused' : hero.remaining === 0 ? 'complete' : 'ready';
     setText($('#hero-status'), t(status));
-    range.value = hero.minutes;
-    range.disabled = hero.locked;
-    range.setAttribute('aria-valuetext', t('minutes', { minutes: hero.minutes }));
     dial.setAttribute('aria-valuenow', hero.minutes);
     dial.setAttribute('aria-valuetext', `${t('minutes', { minutes: hero.minutes })}${hero.locked ? `. ${t('locked')}` : ''}`);
     dial.setAttribute('aria-disabled', String(hero.locked));
     dial.setAttribute('aria-label', `${t(mode)} · ${t('dialLabel')}`);
-    range.setAttribute('aria-label', `${t(mode)} · ${t('rangeLabel')}`);
     updateDial(gesture?.horizontal ? gesture.visualMinutes : hero.remaining / 60);
     all('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     const widget = widgets.snapshot();
@@ -191,7 +186,6 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
   });
   $('#hero-toggle').addEventListener('click', () => { clocks[mode].toggle(); renderTimers(); });
   $('#hero-reset').addEventListener('click', () => { clocks[mode].reset(); renderTimers(); });
-  range.addEventListener('input', event => { clocks[mode].setMinutes(Number(event.target.value)); renderTimers(); });
   all('[data-mode]').forEach(button => button.addEventListener('click', () => {
     if (mode === button.dataset.mode) return;
     clocks[mode].reset(); mode = button.dataset.mode; clocks[mode].reset(); renderTimers();
