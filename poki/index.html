@@ -9,8 +9,8 @@
   <meta property="og:description" content="잘 자는 밤부터, 괜히 콕 하는 낮까지. 짝꿍 알람 다마고치 poki">
   <title>poki · 짝꿍 알람 다마고치</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <script type="module" crossorigin src="./assets/index-Db5kLv3o.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DVmYXzqH.css">
+  <script type="module" crossorigin src="./assets/index-D0-fE6ca.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CRsUA7-C.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -27,19 +27,23 @@
     <p class="hero-description">알람은 내가 맞출게.<br>깨우는 건 네가 해줘.</p>
     <a class="cta" href="https://poki-alarm.mal-lang.workers.dev/alarm.html">내 인형 만나기 <span aria-hidden="true">♡</span></a>
     <p class="beta-note">iOS · Android 비공개 베타</p>
-    <div class="buddy-ticket"><span class="ticket-icon"><img src="./assets/heart-charm.png" width="1024" height="1024" alt="" decoding="async"></span><div><span class="ticket-label">TO. 내 기상 짝꿍</span><p>내일 아침도 잘 부탁해.</p></div><span class="ticket-perf" aria-hidden="true"></span></div>
   </div>
   <div class="hero-toy" id="play">
-    <div class="toy-toolbar"><span class="room-title">poki의 방</span><div class="mode-switch" role="group" aria-label="방 시간대"><button type="button" data-action="night" aria-pressed="false">밤</button><span aria-hidden="true">/</span><button type="button" data-action="day" aria-pressed="true">낮</button></div></div>
+    <div class="toy-toolbar"><span class="room-title">poki의 방</span><div class="mode-switch" role="group" aria-label="방 시간대"><button type="button" data-action="night" aria-pressed="false">밤</button><button type="button" data-action="day" aria-pressed="true">낮</button></div></div>
     <div class="device" id="toy" data-mode="day" aria-label="poki 인형 방 미리보기">
       <div class="lcd"><div id="room-canvas" aria-label="분홍 잠옷을 입은 인형의 3D 방"></div><div class="scene-loading" role="status">poki가 오는 중<span>···</span></div><div class="scene-error" hidden><p>방을 불러오지 못했어요.</p><button type="button" id="retry">다시 불러오기</button></div><span class="toy-announcement" role="status" aria-live="polite"></span><span class="zzz" aria-hidden="true" hidden>z<span>z</span><small>z</small></span><span class="reaction-heart" aria-hidden="true">♡</span></div>
       <img class="device-shell" src="./assets/device-shell.png" width="1136" height="1385" alt="투명 연보라 다마고치 기기" fetchpriority="high" draggable="false">
-      <div class="hardware-control sleep-control"><button class="hardware-button sleep-button" type="button" data-action="sleep" aria-label="인형 재우기"><span aria-hidden="true">☾</span></button><span class="engraving">재우기</span></div>
+      <div class="hardware-control sleep-control"><button class="hardware-button sleep-button" type="button" data-action="sleep" aria-label="인형 재우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button><span class="engraving">재우기</span></div>
       <div class="hardware-control poke-control"><button class="hardware-button poke-button" type="button" data-action="poke" aria-label="인형 콕 찌르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button><span class="engraving">콕!</span></div>
       <div class="hardware-control pet-control"><button class="hardware-button pet-button" type="button" data-action="pet" aria-label="인형 쓰다듬기"><span aria-hidden="true">♡</span></button><span class="engraving">쓰담</span></div>
     </div>
-    <div class="toy-bottom"><span id="room-status" aria-live="off">방 구경 중…</span><button class="sound-toggle" type="button" aria-pressed="false">소리 <span>켜기</span></button></div>
-    <div class="photo-tools"><button type="button" class="photo-button" id="photo-button">내 사진으로 꾸미기</button><button type="button" class="photo-reset" id="photo-reset" hidden>기본 얼굴</button><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><span class="photo-note" id="photo-status" role="status">사진은 내 기기 안에서만 사용해요.</span></div>
+    <div class="toy-controls">
+      <span id="room-status" aria-live="off">방 구경 중…</span>
+      <button class="sound-toggle control-pill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>소리 <span>켜기</span></button>
+      <button type="button" class="photo-button control-pill" id="photo-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8" cy="9" r="1"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg>내 사진으로 꾸미기</button>
+    </div>
+    <div class="photo-meta"><button type="button" class="photo-reset" id="photo-reset" hidden>기본 얼굴</button><span class="photo-note" id="photo-status" role="status">사진은 내 기기 안에서만 사용해요.</span></div>
+    <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
   </div>
 </section>
 <div class="gingham-band" aria-hidden="true"><span>good night</span><span>♡</span><span>good morning</span><span>♡</span><span>poki</span><span>♡</span><span>good night</span><span>♡</span><span>good morning</span></div>
@@ -51,7 +55,17 @@
     <article class="story day-story"><div class="charm-scene"><img src="./assets/heart-charm.png" width="1024" height="1024" alt="분홍과 민트 하트 장난감 참" loading="lazy" decoding="async"></div><div class="story-copy"><p class="story-time">14:00 <span>JUST BECAUSE</span></p><h3>그냥 생각나서, 콕.</h3><p>잘 일어난 짝꿍에게도 가볍게 콕.<br>방에서 놀던 인형이 반가워서 폴짝.</p><button class="text-button" type="button" data-demo="poke">나도 콕 해보기</button></div></article>
   </div>
 </section>
-<section class="buddy-section" aria-labelledby="buddy-title"><div class="buddy-inner wrap"><div class="buddy-copy"><p class="tiny-heading">내 취향대로, 우리 둘끼리.</p><h2 id="buddy-title">내 얼굴을 닮은 인형.<br>내가 고른 짝꿍.</h2><p>사진 한 장으로 내 인형을 꾸미고,<br>서로 깨워줄 짝꿍을 연결해요.</p><a class="text-link" href="#play">내 사진으로 꾸며보기</a></div></div></section>
+<section class="buddy-section" aria-labelledby="buddy-title"><div class="buddy-inner wrap"><div class="buddy-copy"><p class="tiny-heading">내 취향대로, 우리 둘끼리.</p><h2 id="buddy-title">내 얼굴을 닮은 인형.<br>내가 고른 짝꿍.</h2><p>사진 한 장으로 내 인형을 꾸미고,<br>서로 깨워줄 짝꿍을 연결해요.</p><button class="text-link" type="button" data-pick-photo disabled>내 사진으로 꾸며보기</button></div>
+  <div class="personalization-preview" aria-label="내 사진으로 인형을 만드는 과정">
+    <div class="preview-card-heading"><strong>사진 한 장, 나만의 poki</strong><span>미리보기</span></div>
+    <div class="personalization-process">
+      <div class="preview-step"><button class="photo-slot" type="button" data-pick-photo aria-label="꾸밀 사진 고르기" disabled><img id="personalization-photo" alt="자른 내 사진" hidden><span class="photo-slot-placeholder" id="photo-slot-placeholder"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><circle cx="12" cy="12" r="2"/><path d="m6 23 7-7 5 5 4-4 5 5"/></svg><span>사진 고르기</span></span></button><span class="preview-step-label">내 사진</span></div>
+      <svg class="process-connector" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h23m-7-7 7 7-7 7"/></svg>
+      <div class="preview-step"><div class="preview-result"><img id="personalization-result" src="./assets/app-icon.png" alt="내 poki 인형 미리보기" width="512" height="512" loading="lazy"></div><span class="preview-step-label">내 poki</span></div>
+    </div>
+    <p class="personalization-error" id="personalization-error" hidden></p>
+  </div>
+</div></section>
 <section class="meet wrap" aria-labelledby="meet-title"><img class="meet-app-icon" src="./assets/app-icon.png" width="1254" height="1254" alt="poki 앱 아이콘" loading="lazy"><p class="tiny-heading">GOOD NIGHT. SEE YOU TOMORROW.</p><h2 id="meet-title">우리 내일도<br>같이 일어나.</h2><a class="cta" href="https://poki-alarm.mal-lang.workers.dev/alarm.html">웹에서 먼저 만나기 <span aria-hidden="true">♡</span></a><p class="beta-note">iOS · Android 비공개 베타 진행 중</p></section>
 </main>
 <footer class="site-footer wrap"><a href="#" class="footer-brand">poki</a><span>짝꿍 알람 다마고치</span><details><summary>제작 정보</summary><p>3D model: <a href="https://sketchfab.com/3d-models/mini-simple-character-free-demo-animations-ffcb3490d35148a5951d3b32d1e5a7cb">Mini Simple Character</a> by joaobaltieri, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Proportions, face, materials and outfit adapted for poki.</p></details><a class="studio-credit" href="https://zenco.top/">© ZENCO</a></footer>
