@@ -37,7 +37,7 @@
     "q2": "Is there a timer or move limit?",
     "a2": "Take your time. Fewer moves earn more stars, but one star unlocks the next level. All 20 levels have a solution without items.",
     "q3": "How do items and ads work?",
-    "a3": "Start with 3 hints and 2 swaps. Each attempt has one free undo. The app includes banner ads and optional rewarded ads. When an item is empty, complete an available reward ad to refill one use.",
+    "a3": "Start with 3 hints and 2 swaps. Each attempt has one free undo. At first use, choose an age group to save on this device; no birth date is requested. Banner ads in the app use age-appropriate settings; web ads are limited to an explicit 18+ selection. When an item is empty, app users who select 18+ can choose an available rewarded ad to refill one use; younger users and those who prefer not to answer get a free local refill of one use.",
     "ctaTitle": "Ready for your first level?",
     "ctaNote": "Open your browser. Start playing.",
     "privacy": "Privacy",
@@ -60,7 +60,7 @@
     "name": "Loafmew: Cat Merge Puzzle",
     "subtitle": "Merge cats. Clear each puzzle.",
     "promotionalText": "Merge matching cats through 20 fixed puzzle levels. Plan ahead, get a hint, collect stars and try the daily puzzle. Classic 2048 is here too.",
-    "description": "Merge the same numbers to make the target cat. Loafmew turns cat-themed 2048 into short puzzles with a clear finish.\n\n• 20 fixed levels with item-free solutions\n• Next-cat previews and blocked cells\n• Hints from your current board, undo and verified swaps\n• Move-based stars and a daily puzzle after level 5\n• Classic 2048 and 11 cats to collect\n• Separate sound, music and haptics controls\n• Local progress with no game account\n\nStart with 3 hints and 2 swaps. Each attempt includes one free undo. The app has banner ads and optional rewarded ads; when an item is empty, complete an available rewarded ad to refill one use.\n\nProgress is saved on this device. Uninstalling the app or clearing browser data removes local progress. Saves do not sync between devices.",
+    "description": "Merge the same numbers to make the target cat. Loafmew turns cat-themed 2048 into short puzzles with a clear finish.\n\n• 20 fixed levels with item-free solutions\n• Next-cat previews and blocked cells\n• Hints from your current board, undo and verified swaps\n• Move-based stars and a daily puzzle after level 5\n• Classic 2048 and 11 cats to collect\n• Separate sound, music and haptics controls\n• Local progress with no game account\n\nStart with 3 hints and 2 swaps. Each attempt includes one free undo.\n\nAt first use, choose an age group to save on this device; no birth date is requested.\n\nBanner ads in the app use age-appropriate settings; web ads are limited to an explicit 18+ selection. When an item is empty, app users who select 18+ can choose an available rewarded ad to refill one use; younger users and those who prefer not to answer get a free local refill of one use.\n\nProgress is saved on this device. Uninstalling the app or clearing browser data removes local progress. Saves do not sync between devices.",
     "keywords": "cat,2048,merge,puzzle,casual,brain,number,relax,levels,cute"
   },
   "languageLabel": "Choose language"
