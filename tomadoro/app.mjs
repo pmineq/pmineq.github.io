@@ -1,5 +1,5 @@
 import { createTimer } from './timer.mjs';
-import { languages, translate } from './messages.mjs';
+import { languages, translate } from './messages.mjs?v=2';
 
 export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const $ = selector => doc.querySelector(selector);
@@ -9,8 +9,13 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const harvests = new Map();
   const dial = $('#tomato-dial');
   const range = $('#duration');
+  const art = $('.tomato-illustration');
+  const motionPreference = win.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
   let mode = 'focus', tag = 'study', lastTag = '', locale = 'ko', calendarDate = '';
   let gesture = null;
+  let marqueePaused = false;
+  let scaleMarks;
+  let dialValue = 25, dialTarget = 25, dialVelocity = 0, dialFrame = 0, previousFrame = 0;
   const t = (key, values) => translate(locale, key, values);
   const time = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
   const localKey = date => `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
@@ -20,21 +25,68 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
 
   function renderScale(value) {
     const ns = 'http://www.w3.org/2000/svg';
-    const fragment = doc.createDocumentFragment();
-    for (let minute = Math.max(0, Math.floor(value) - 17); minute <= Math.min(60, Math.ceil(value) + 17); minute++) {
+    if (!scaleMarks) {
+      const fragment = doc.createDocumentFragment();
+      scaleMarks = Array.from({ length: 61 }, (_, minute) => {
+        const tick = doc.createElementNS(ns, 'line');
+        tick.setAttribute('stroke-width', minute % 5 === 0 ? 2.8 : 1.7);
+        tick.setAttribute('stroke-linecap', 'round');
+        fragment.append(tick);
+        let label;
+        if (minute % 5 === 0) {
+          label = doc.createElementNS(ns, 'text');
+          for (const [key, val] of Object.entries({ 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, stroke: 'none' })) label.setAttribute(key, val);
+          label.textContent = minute;
+          fragment.append(label);
+        }
+        return { minute, tick, label };
+      });
+      $('#dial-scale').replaceChildren(fragment);
+    }
+    for (const { minute, tick, label } of scaleMarks) {
       const x = 200 + (minute - value) * 11;
       const y = 250 - (x - 200) ** 2 / 1800;
-      const tick = doc.createElementNS(ns, 'line');
-      for (const [key, val] of Object.entries({ x1: x, x2: x, y1: y, y2: y + (minute % 5 === 0 ? 11 : 5), 'stroke-width': minute % 5 === 0 ? 2.8 : 1.7, 'stroke-linecap': 'round' })) tick.setAttribute(key, val);
-      fragment.append(tick);
-      if (minute % 5 === 0) {
-        const label = doc.createElementNS(ns, 'text');
-        for (const [key, val] of Object.entries({ x, y: y + 32, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, stroke: 'none' })) label.setAttribute(key, val);
-        label.textContent = minute;
-        fragment.append(label);
-      }
+      tick.setAttribute('x1', x); tick.setAttribute('x2', x);
+      tick.setAttribute('y1', y); tick.setAttribute('y2', y + (minute % 5 === 0 ? 11 : 5));
+      if (label) { label.setAttribute('x', x); label.setAttribute('y', y + 32); }
     }
-    $('#dial-scale').replaceChildren(fragment);
+  }
+
+  function paintDial(value) {
+    renderScale(value);
+    art.style.setProperty('--dial-yaw', `${(value - 25) * .85}deg`);
+    art.style.setProperty('--dial-roll', `${(value - 25) * .14}deg`);
+  }
+
+  function stopDialAnimation() {
+    if (dialFrame) win.cancelAnimationFrame?.(dialFrame);
+    dialFrame = 0; previousFrame = 0; dialVelocity = 0;
+  }
+
+  function animateDial(timestamp) {
+    const dt = previousFrame ? Math.min((timestamp - previousFrame) / 1000, .034) : 1 / 60;
+    previousFrame = timestamp;
+    dialVelocity += ((dialTarget - dialValue) * 150 - dialVelocity * 22) * dt;
+    dialValue += dialVelocity * dt;
+    const settled = Math.abs(dialTarget - dialValue) < .003 && Math.abs(dialVelocity) < .015;
+    if (settled) { dialValue = dialTarget; dialVelocity = 0; previousFrame = 0; }
+    paintDial(dialValue);
+    dialFrame = settled ? 0 : win.requestAnimationFrame(animateDial);
+  }
+
+  function updateDial(value) {
+    dialTarget = Math.min(60, Math.max(0, value));
+    if (!win.requestAnimationFrame || motionPreference.matches) {
+      stopDialAnimation(); dialValue = dialTarget; paintDial(dialValue); return;
+    }
+    if (!scaleMarks) { dialValue = dialTarget; paintDial(dialValue); }
+    if (!dialFrame && Math.abs(dialTarget - dialValue) > .003) dialFrame = win.requestAnimationFrame(animateDial);
+  }
+
+  function renderBanner() {
+    $('.rhythm-strip').classList.toggle('is-paused', marqueePaused);
+    $('[data-marquee-toggle]').setAttribute('aria-pressed', String(marqueePaused));
+    $('[data-marquee-toggle]').setAttribute('aria-label', t(marqueePaused ? 'playBanner' : 'pauseBanner'));
   }
 
   function renderTimers() {
@@ -54,7 +106,7 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     dial.setAttribute('aria-disabled', String(hero.locked));
     dial.setAttribute('aria-label', `${t(mode)} · ${t('dialLabel')}`);
     range.setAttribute('aria-label', `${t(mode)} · ${t('rangeLabel')}`);
-    renderScale(hero.remaining / 60);
+    updateDial(gesture?.horizontal ? gesture.visualMinutes : hero.remaining / 60);
     all('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     const widget = widgets.snapshot();
     all('[data-widget-time]').forEach(output => setText(output, time(widget.remaining)));
@@ -132,10 +184,11 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     $('meta[property="og:description"]').content = t('pageDescription');
     all('[data-store]').forEach(link => { link.href = locale === 'ko' ? 'https://apps.apple.com/kr/app/id6830413156' : 'https://apps.apple.com/app/id6830413156'; });
     try { win.localStorage.setItem('tomadoro-language', locale); } catch { /* Private/blocked storage is optional. */ }
-    renderTimers(); renderCalendar();
+    renderTimers(); renderCalendar(); renderBanner();
   }
 
   all('button[disabled], input[disabled]').forEach(control => { control.disabled = false; });
+  $('[data-marquee-toggle]').addEventListener('click', () => { marqueePaused = !marqueePaused; renderBanner(); });
   $('#language').addEventListener('change', event => {
     setLocale(event.target.value);
     try {
@@ -180,10 +233,11 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     }
     if (event.cancelable) event.preventDefault();
     const distance = dial.getBoundingClientRect().width / 11;
-    clocks[mode].setMinutes(gesture.minutes + Math.round(dx / distance) * 5);
+    gesture.visualMinutes = Math.min(60, Math.max(5, gesture.minutes + dx / distance * 5));
+    clocks[mode].setMinutes(gesture.visualMinutes);
     renderTimers();
   });
-  function releaseGesture() { gesture = null; dial.classList.remove('dragging'); }
+  function releaseGesture() { gesture = null; dial.classList.remove('dragging'); renderTimers(); }
   for (const type of ['pointerup', 'pointercancel']) dial.addEventListener(type, releaseGesture);
   // Touch begins with implicit capture on the SVG image. Moving capture to the
   // dial emits a bubbling lostpointercapture from that child, not from the dial.
@@ -217,10 +271,11 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
   setLocale(Object.hasOwn(languages, queryLocale) ? queryLocale : savedLocale);
   let interval = win.setInterval(refresh, 250);
   doc.addEventListener('visibilitychange', refresh);
-  win.addEventListener('pagehide', () => { win.clearInterval(interval); interval = null; releaseGesture(); });
+  win.addEventListener('pagehide', () => { win.clearInterval(interval); interval = null; releaseGesture(); stopDialAnimation(); });
   win.addEventListener('pageshow', () => { if (interval === null) interval = win.setInterval(refresh, 250); refresh(); });
+  motionPreference.addEventListener?.('change', () => updateDial(dialTarget));
 
-  if (win.IntersectionObserver && !win.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+  if (win.IntersectionObserver && !motionPreference.matches) {
     const observer = new win.IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
     }, { threshold: 0.08 });
