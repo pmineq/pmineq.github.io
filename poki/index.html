@@ -9,8 +9,9 @@
   <meta property="og:description" content="잘 자는 밤부터, 괜히 콕 하는 낮까지. 짝꿍 알람 다마고치 poki">
   <title>poki · 짝꿍 알람 다마고치</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <script type="module" crossorigin src="./assets/index-D0-fE6ca.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CRsUA7-C.css">
+  <link rel="preload" href="./assets/fonts/LINESeedKR-Bd.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-ClLKvunh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CsQlUFd1.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -25,8 +26,6 @@
     <p class="tiny-heading"><span aria-hidden="true">♡</span> 짝꿍 알람 다마고치</p>
     <h1 id="hero-title">나 깨워줄<br><span class="pink-word">짝꿍</span> 구함<span class="period">.</span></h1>
     <p class="hero-description">알람은 내가 맞출게.<br>깨우는 건 네가 해줘.</p>
-    <a class="cta" href="https://poki-alarm.mal-lang.workers.dev/alarm.html">내 인형 만나기 <span aria-hidden="true">♡</span></a>
-    <p class="beta-note">iOS · Android 비공개 베타</p>
   </div>
   <div class="hero-toy" id="play">
     <div class="toy-toolbar"><span class="room-title">poki의 방</span><div class="mode-switch" role="group" aria-label="방 시간대"><button type="button" data-action="night" aria-pressed="false">밤</button><button type="button" data-action="day" aria-pressed="true">낮</button></div></div>
@@ -45,22 +44,24 @@
     <div class="photo-meta"><button type="button" class="photo-reset" id="photo-reset" hidden>기본 얼굴</button><span class="photo-note" id="photo-status" role="status">사진은 내 기기 안에서만 사용해요.</span></div>
     <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
   </div>
+  <div class="hero-entry">
+    <a class="cta" href="https://poki-alarm.mal-lang.workers.dev/alarm.html">내 인형 만나기 <span aria-hidden="true">♡</span></a>
+    <p class="beta-note">iOS · Android 비공개 베타</p>
+  </div>
 </section>
 <div class="gingham-band" aria-hidden="true"><span>good night</span><span>♡</span><span>good morning</span><span>♡</span><span>poki</span><span>♡</span><span>good night</span><span>♡</span><span>good morning</span></div>
 <section class="daily wrap" id="our-day" aria-labelledby="daily-title">
   <div class="section-heading"><p class="tiny-heading">SMALL POKES, EVERY DAY.</p><h2 id="daily-title">잘 자는 밤부터,<br>괜히 콕 하는 낮까지.</h2><p>알람이 끝나도<br>우리의 하루는 계속돼.</p></div>
   <div class="daily-stories">
-    <article class="story night-story"><div class="charm-scene"><img src="./assets/moon-charm.png" width="1024" height="1024" alt="분홍 체크 베개에 기대 있는 연보라 달 장난감" loading="lazy" decoding="async"></div><div class="story-copy"><p class="story-time">23:30 <span>GOOD NIGHT</span></p><h3>너도 나도, 잘 자.</h3><p>알람 시간에 맞춰 잘 시간을 챙겨요.<br>불을 끄면 인형도 이불 속으로 쏙.</p><button class="text-button" type="button" data-demo="sleep">인형 재워보기</button></div></article>
-    <article class="story morning-story"><div class="charm-scene"><img src="./assets/alarm-charm.png" width="1024" height="1024" alt="버터 옐로우 투명 알람 시계" loading="lazy" decoding="async"></div><div class="story-copy"><p class="story-time">07:30 <span>GOOD MORNING</span></p><h3>야, 진짜 일어나!</h3><p>기상 인증을 놓치면 연결한 짝꿍에게<br>깨워달라는 알림이 가요.</p><button class="text-button" type="button" data-demo="wake">한 번 깨워보기</button></div></article>
-    <article class="story day-story"><div class="charm-scene"><img src="./assets/heart-charm.png" width="1024" height="1024" alt="분홍과 민트 하트 장난감 참" loading="lazy" decoding="async"></div><div class="story-copy"><p class="story-time">14:00 <span>JUST BECAUSE</span></p><h3>그냥 생각나서, 콕.</h3><p>잘 일어난 짝꿍에게도 가볍게 콕.<br>방에서 놀던 인형이 반가워서 폴짝.</p><button class="text-button" type="button" data-demo="poke">나도 콕 해보기</button></div></article>
+    <article class="story night-story"><p class="story-time">23:30 <span>GOOD NIGHT</span></p><div class="charm-scene"><img src="./assets/moon-charm.png" width="1024" height="1024" alt="분홍 체크 베개에 기대 있는 연보라 달 장난감" loading="lazy" decoding="async"></div><div class="story-copy"><h3>너도 나도, 잘 자.</h3><p>알람 시간에 맞춰 잘 시간을 챙겨요. 불을 끄면 인형도 이불 속으로 쏙.</p><button class="text-button" type="button" data-demo="sleep">인형 재워보기</button></div></article>
+    <article class="story morning-story"><p class="story-time">07:30 <span>GOOD MORNING</span></p><div class="charm-scene"><img src="./assets/alarm-charm.png" width="1024" height="1024" alt="버터 옐로우 투명 알람 시계" loading="lazy" decoding="async"></div><div class="story-copy"><h3>야, 진짜 일어나!</h3><p>기상 인증을 놓치면 연결한 짝꿍에게 깨워달라는 알림이 가요.</p><button class="text-button" type="button" data-demo="wake">한 번 깨워보기</button></div></article>
+    <article class="story day-story"><p class="story-time">14:00 <span>JUST BECAUSE</span></p><div class="charm-scene"><img src="./assets/heart-charm.png" width="1024" height="1024" alt="분홍과 민트 하트 장난감 참" loading="lazy" decoding="async"></div><div class="story-copy"><h3>그냥 생각나서, 콕.</h3><p>잘 일어난 짝꿍에게도 가볍게 콕. 방에서 놀던 인형이 반가워서 폴짝.</p><button class="text-button" type="button" data-demo="poke">나도 콕 해보기</button></div></article>
   </div>
 </section>
 <section class="buddy-section" aria-labelledby="buddy-title"><div class="buddy-inner wrap"><div class="buddy-copy"><p class="tiny-heading">내 취향대로, 우리 둘끼리.</p><h2 id="buddy-title">내 얼굴을 닮은 인형.<br>내가 고른 짝꿍.</h2><p>사진 한 장으로 내 인형을 꾸미고,<br>서로 깨워줄 짝꿍을 연결해요.</p><button class="text-link" type="button" data-pick-photo disabled>내 사진으로 꾸며보기</button></div>
   <div class="personalization-preview" aria-label="내 사진으로 인형을 만드는 과정">
-    <div class="preview-card-heading"><strong>사진 한 장, 나만의 poki</strong><span>미리보기</span></div>
     <div class="personalization-process">
       <div class="preview-step"><button class="photo-slot" type="button" data-pick-photo aria-label="꾸밀 사진 고르기" disabled><img id="personalization-photo" alt="자른 내 사진" hidden><span class="photo-slot-placeholder" id="photo-slot-placeholder"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><circle cx="12" cy="12" r="2"/><path d="m6 23 7-7 5 5 4-4 5 5"/></svg><span>사진 고르기</span></span></button><span class="preview-step-label">내 사진</span></div>
-      <svg class="process-connector" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h23m-7-7 7 7-7 7"/></svg>
       <div class="preview-step"><div class="preview-result"><img id="personalization-result" src="./assets/app-icon.png" alt="내 poki 인형 미리보기" width="512" height="512" loading="lazy"></div><span class="preview-step-label">내 poki</span></div>
     </div>
     <p class="personalization-error" id="personalization-error" hidden></p>
@@ -68,6 +69,6 @@
 </div></section>
 <section class="meet wrap" aria-labelledby="meet-title"><img class="meet-app-icon" src="./assets/app-icon.png" width="1254" height="1254" alt="poki 앱 아이콘" loading="lazy"><p class="tiny-heading">GOOD NIGHT. SEE YOU TOMORROW.</p><h2 id="meet-title">우리 내일도<br>같이 일어나.</h2><a class="cta" href="https://poki-alarm.mal-lang.workers.dev/alarm.html">웹에서 먼저 만나기 <span aria-hidden="true">♡</span></a><p class="beta-note">iOS · Android 비공개 베타 진행 중</p></section>
 </main>
-<footer class="site-footer wrap"><a href="#" class="footer-brand">poki</a><span>짝꿍 알람 다마고치</span><details><summary>제작 정보</summary><p>3D model: <a href="https://sketchfab.com/3d-models/mini-simple-character-free-demo-animations-ffcb3490d35148a5951d3b32d1e5a7cb">Mini Simple Character</a> by joaobaltieri, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Proportions, face, materials and outfit adapted for poki.</p></details><a class="studio-credit" href="https://zenco.top/">© ZENCO</a></footer>
+<footer class="site-footer wrap"><a href="#" class="footer-brand">poki</a><span>짝꿍 알람 다마고치</span><details><summary>제작 정보</summary><p>3D model: <a href="https://sketchfab.com/3d-models/mini-simple-character-free-demo-animations-ffcb3490d35148a5951d3b32d1e5a7cb">Mini Simple Character</a> by joaobaltieri, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Proportions, face, materials and outfit adapted for poki.<br>Typeface: <a href="https://seed.line.me/index_kr.html">LINE Seed KR</a>, <a href="./assets/fonts/OFL.txt">SIL OFL1.1</a>.</p></details><a class="studio-credit" href="https://zenco.top/">© ZENCO</a></footer>
 </body>
 </html>
