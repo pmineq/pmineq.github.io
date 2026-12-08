@@ -104,3 +104,6 @@
 @media(max-width:800px){.hero-copy .store-buttons{justify-content:center}}
 @media(max-width:520px){.store-buttons{gap:10px}.store-buttons .store-button{flex-basis:100%;max-width:280px;justify-content:flex-start;padding-inline:25px}.store-buttons .store-button>svg{margin-right:5px}.release-meta{font-size:.875rem}}
 
+
+/* A small crayon tomato finishes the closing invitation. */
+.closing-tomato{display:block;width:48px;height:auto;margin:0 auto 18px;object-fit:contain}
