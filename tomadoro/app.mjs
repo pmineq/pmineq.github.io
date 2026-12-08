@@ -1,5 +1,5 @@
 import { createTimer } from './timer.mjs';
-import { languages, translate } from './messages.mjs?v=4';
+import { languages, translate } from './messages.mjs?v=5';
 
 export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const $ = selector => doc.querySelector(selector);
