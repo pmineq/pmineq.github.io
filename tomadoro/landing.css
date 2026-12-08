@@ -89,3 +89,18 @@
 .ribbon-dot{opacity:.5}
 @media(max-width:800px){.detail-number{margin-bottom:14px}.details-section .section-heading h2{margin-top:0}}
 @media(max-width:520px){.section-heading>p:last-child,.harvest-copy>p[data-i18n="harvestBody"]{font-size:1rem}}
+
+/* Separate App Store and Google Play choices remain readable on small phones. */
+.store-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.store-buttons .store-button{flex:1 1 205px;max-width:260px;min-width:0;gap:11px;padding:13px 18px;min-height:76px}
+.store-buttons .store-button>svg{width:28px;height:32px}
+.store-buttons .store-button>span{min-width:0}
+.store-buttons .store-button small{font-size:.875rem;line-height:1.4}
+.store-buttons .store-button strong{font-size:1.5rem;line-height:1.3;white-space:nowrap}
+.play-store-button{background:var(--green)}
+.play-store-button:hover{background:#28523a}
+.release-meta{font-size:.875rem;line-height:1.7}
+.closing-inner .store-buttons{justify-content:center}
+@media(max-width:800px){.hero-copy .store-buttons{justify-content:center}}
+@media(max-width:520px){.store-buttons{gap:10px}.store-buttons .store-button{flex-basis:100%;max-width:280px;justify-content:flex-start;padding-inline:25px}.store-buttons .store-button>svg{margin-right:5px}.release-meta{font-size:.875rem}}
+

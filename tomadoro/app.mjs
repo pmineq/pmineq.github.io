@@ -1,5 +1,5 @@
 import { createTimer } from './timer.mjs';
-import { languages, translate } from './messages.mjs?v=3';
+import { languages, translate } from './messages.mjs?v=4';
 
 export function initPage(doc, win, { now = () => Date.now() } = {}) {
   const $ = selector => doc.querySelector(selector);
@@ -171,6 +171,8 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
     $('meta[property="og:title"]').content = t('pageTitle');
     $('meta[property="og:description"]').content = t('pageDescription');
     all('[data-store]').forEach(link => { link.href = locale === 'ko' ? 'https://apps.apple.com/kr/app/id6830413156' : 'https://apps.apple.com/app/id6830413156'; });
+    const playLanguage = { ko: 'ko', en: 'en', ja: 'ja', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' }[locale];
+    all('[data-play-store]').forEach(link => { link.href = `https://play.google.com/store/apps/details?id=com.pmineq.tomatotime&hl=${playLanguage}`; });
     try { win.localStorage.setItem('tomadoro-language', locale); } catch { /* Private/blocked storage is optional. */ }
     renderTimers(); renderCalendar(); renderBanner();
   }
@@ -273,3 +275,4 @@ export function initPage(doc, win, { now = () => Date.now() } = {}) {
 }
 
 if (typeof document !== 'undefined') initPage(document, window);
+

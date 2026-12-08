@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fffdf6">
   <title>TOMADORO · 돌려서 맞추는 토마토 타이머</title>
-  <meta name="description" content="돌려서 시간을 맞추는 토마토 집중 타이머. 홈 화면 위젯, 잠금 화면 실시간 현황, 집중 태그와 기록 달력. iPhone · iOS 17.0 이상 · 무료 다운로드.">
+  <meta name="description" content="돌려서 시간을 맞추는 토마토 집중 타이머. iPhone과 Android 홈 화면 위젯, 공부·작업·독서 태그와 기록 달력. 무료 다운로드, 일회성 광고 제거.">
   <meta property="og:title" content="TOMADORO · 돌려서 맞추는 토마토 타이머">
-  <meta property="og:description" content="돌려서 시간을 맞추는 토마토 집중 타이머. 홈 화면 위젯, 잠금 화면 실시간 현황, 집중 태그와 기록 달력. iPhone · iOS 17.0 이상 · 무료 다운로드.">
+  <meta property="og:description" content="돌려서 시간을 맞추는 토마토 집중 타이머. iPhone과 Android 홈 화면 위젯, 공부·작업·독서 태그와 기록 달력. 무료 다운로드, 일회성 광고 제거.">
   <meta property="og:image" content="https://zenco.top/tomadoro/icon.png">
   <meta property="og:url" content="https://zenco.top/tomadoro/">
   <link rel="canonical" href="https://zenco.top/tomadoro/">
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="preload" href="./assets/tomato.png" as="image">
   <link rel="preload" href="./fonts/SpaceGrotesk-Medium-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./landing.css?v=5">
-  <script type="module" src="./app.mjs?v=4"></script>
+  <link rel="stylesheet" href="./landing.css?v=6">
+  <script type="module" src="./app.mjs?v=5"></script>
 </head>
 <body id="top">
   <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="apple" viewBox="0 0 24 28"><path fill="currentColor" d="M17.3 4.4c1.1-1.3 1.8-3 1.6-4.4-1.6.1-3.5 1.1-4.6 2.4-1 1.1-1.9 2.8-1.6 4.3 1.7.1 3.5-.9 4.6-2.3ZM21.5 15c0-3.5 2.9-5.2 3-5.3-1.7-2.5-4.3-2.9-5.3-2.9-2.2-.2-4.3 1.3-5.4 1.3-1.1 0-2.8-1.3-4.6-1.2-2.4 0-4.6 1.4-5.8 3.5-2.5 4.2-.6 10.4 1.8 13.8 1.2 1.7 2.5 3.5 4.3 3.4 1.7-.1 2.4-1.1 4.5-1.1s2.7 1.1 4.6 1.1c1.9 0 3-1.7 4.1-3.3 1.4-2 2-4 2-4.1-.1 0-3.2-1.2-3.2-5.2Z" transform="translate(-2 0)"/></symbol>
+    <symbol id="google-play" viewBox="0 0 24 28"><path fill="#5dd2bd" d="M2 1.5 15 14 2 26.5Z"/><path fill="#5a9aee" d="M2 1.5 18.5 11 15 14Z"/><path fill="#ffd36a" d="m18.5 11 3.5 2c.8.4.8 1.6 0 2l-3.5 2L15 14Z"/><path fill="#f47b7e" d="m2 26.5 13-12.5 3.5 3Z"/></symbol>
   </defs></svg>
   <header class="site-header"><div class="nav-wrap container">
     <nav class="main-nav" aria-label="토마도로 안내" data-i18n-aria="navLabel"><a class="nav-brand" href="./"><img src="./icon.png" width="34" height="34" alt=""><span data-i18n="brand">토마도로</span></a></nav>
@@ -33,10 +34,9 @@
 토마토 타이머.</h1>
         <p class="hero-body" data-i18n="heroBody">공부·작업·독서 시간을 설정하고,
 집중과 휴식을 번갈아 이어가세요.</p>
-        <a class="store-button" data-store href="https://apps.apple.com/kr/app/id6830413156" aria-label="App Store에서 토마도로 다운로드" data-i18n-aria="storeAria"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-i18n="storeSmall">지금 무료로 다운로드</small><strong data-i18n="storeLarge">App Store</strong></span></a>
-        <p class="release-meta" data-i18n="meta">iPhone · iOS 17.0 이상 · 무료 다운로드</p>
-        <p class="release-meta">Android 준비 중 · Android coming soon</p>
-        <ul class="info-chips"><li data-i18n="noLogin">로그인 없음</li><li data-i18n="localOnly">기기에만 저장</li><li data-i18n="fiveLanguages">5개 언어 지원</li><li data-i18n="size">20.3MB</li></ul>
+        <div class="store-buttons"><a class="store-button" data-store href="https://apps.apple.com/kr/app/id6830413156" aria-label="App Store에서 토마도로 다운로드" data-i18n-aria="storeAria"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-i18n="storeSmall">iPhone에서 다운로드</small><strong data-i18n="storeLarge">App Store</strong></span></a><a class="store-button play-store-button" data-play-store href="https://play.google.com/store/apps/details?id=com.pmineq.tomatotime&amp;hl=ko" aria-label="Google Play에서 토마도로 다운로드" data-i18n-aria="playAria"><svg aria-hidden="true"><use href="#google-play"/></svg><span><small data-i18n="playSmall">Android에서 다운로드</small><strong data-i18n="playLarge">Google Play</strong></span></a></div>
+        <p class="release-meta" data-i18n="meta">iPhone iOS 17+ · Android 8+ · 무료 다운로드</p>
+        <ul class="info-chips"><li data-i18n="noLogin">로그인 없음</li><li data-i18n="localOnly">기기에만 저장</li><li data-i18n="fiveLanguages">5개 언어 지원</li></ul>
       </div>
       <div class="timer-desk" data-reveal>
         <div class="paper-tape" aria-hidden="true"></div>
@@ -50,19 +50,19 @@
         <p class="sr-only" id="hero-status" role="status" data-i18n="ready">준비</p>
       </div>
     </section>
-    <div class="rhythm-strip"><div class="marquee-track" aria-hidden="true"><div class="marquee-group"><span data-i18n="ribbonA">TOMADORO</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonB">FOCUS TIMER</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonC">NO LOGIN</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonD">iPhone WIDGET</span><span class="ribbon-dot" aria-hidden="true">·</span></div><div class="marquee-group marquee-copy" aria-hidden="true"><span data-i18n="ribbonA">TOMADORO</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonB">FOCUS TIMER</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonC">NO LOGIN</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonD">iPhone WIDGET</span><span class="ribbon-dot" aria-hidden="true">·</span></div></div><button class="marquee-toggle" data-marquee-toggle aria-label="띠배너 일시정지" aria-pressed="false"><span class="marquee-control-symbol" aria-hidden="true"></span></button></div>
+    <div class="rhythm-strip"><div class="marquee-track" aria-hidden="true"><div class="marquee-group"><span data-i18n="ribbonA">TOMADORO</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonB">FOCUS TIMER</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonC">NO LOGIN</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonD">HOME WIDGETS</span><span class="ribbon-dot" aria-hidden="true">·</span></div><div class="marquee-group marquee-copy" aria-hidden="true"><span data-i18n="ribbonA">TOMADORO</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonB">FOCUS TIMER</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonC">NO LOGIN</span><span class="ribbon-dot" aria-hidden="true">·</span><span data-i18n="ribbonD">HOME WIDGETS</span><span class="ribbon-dot" aria-hidden="true">·</span></div></div><button class="marquee-toggle" data-marquee-toggle aria-label="띠배너 일시정지" aria-pressed="false"><span class="marquee-control-symbol" aria-hidden="true"></span></button></div>
     <section class="widget-section section container" aria-labelledby="widget-heading">
-      <div class="section-heading" data-reveal><p class="eyebrow" data-i18n="widgetEyebrow">위젯 · 실시간 현황</p><h2 id="widget-heading" data-i18n="widgetTitle">홈 화면에서 시작.
-잠금 화면에서 확인.</h2><p data-i18n="widgetBody">소형·중형 위젯에서 시간을 조절하고 시작·일시정지하세요. 잠금 화면에서는 남은 시간을 확인할 수 있어요.</p></div>
+      <div class="section-heading" data-reveal><p class="eyebrow" data-i18n="widgetEyebrow">홈 화면 위젯 · iPhone 실시간 현황</p><h2 id="widget-heading" data-i18n="widgetTitle">iPhone과 Android,
+홈 화면에서 바로.</h2><p data-i18n="widgetBody">홈 화면 위젯에서 시간을 조절하고 시작·일시정지하세요. iPhone에서는 잠금 화면의 실시간 현황도 지원해요.</p></div>
       <div class="widget-playground" data-reveal>
         <div class="no-ads-label"><span data-i18n="noAds">위젯에는 광고가 없어요.</span></div>
         <div class="home-widgets">
           <figure class="widget-figure small-figure"><div class="widget widget-small"><span class="widget-brand">TOMADORO</span><img src="./assets/tomato.png" width="64" height="60" alt="" loading="lazy"><output data-widget-time role="timer" aria-live="off">25:00</output><div class="widget-controls"><button data-widget-minus data-i18n-aria="widgetMinus" aria-label="위젯 시간 5분 줄이기" disabled>−</button><button class="widget-play" data-widget-toggle aria-label="시작" disabled><span class="play-symbol" aria-hidden="true"></span><span class="sr-only" data-widget-label>시작</span></button><button data-widget-plus data-i18n-aria="widgetPlus" aria-label="위젯 시간 5분 늘리기" disabled>+</button></div></div><figcaption data-i18n="smallWidget">소형 위젯</figcaption></figure>
           <figure class="widget-figure medium-figure"><div class="widget widget-medium"><div class="widget-medium-top"><img src="./assets/tomato.png" width="104" height="98" alt="" loading="lazy"><div><span class="widget-brand">TOMADORO</span><span class="widget-mode" data-i18n="focus">집중</span><output data-widget-time role="timer" aria-live="off">25:00</output></div></div><div class="widget-controls"><button data-widget-minus data-i18n-aria="widgetMinus" aria-label="위젯 시간 5분 줄이기" disabled>−</button><button class="widget-play" data-widget-toggle aria-label="시작" disabled><span class="play-symbol" aria-hidden="true"></span><span class="sr-only" data-widget-label>시작</span></button><button data-widget-plus data-i18n-aria="widgetPlus" aria-label="위젯 시간 5분 늘리기" disabled>+</button></div></div><figcaption data-i18n="mediumWidget">중형 위젯</figcaption></figure>
         </div>
-        <figure class="live-figure"><div class="lock-screen"><span class="lock-time" aria-hidden="true">9:41</span><p data-i18n="lockScreen">집중 타이머</p><div class="live-activity"><img src="./assets/tomato.png" width="46" height="44" alt="" loading="lazy"><div class="live-content"><span class="widget-brand">TOMADORO</span><output data-widget-time role="timer" aria-live="off">25:00</output></div><button class="widget-play" data-widget-toggle aria-label="시작" disabled><span class="play-symbol" aria-hidden="true"></span><span class="sr-only" data-widget-label>시작</span></button><div class="live-track"><span id="live-progress"></span></div></div></div><figcaption data-i18n="liveActivity">잠금 화면 · 실시간 현황</figcaption></figure>
+        <figure class="live-figure"><div class="lock-screen"><span class="lock-time" aria-hidden="true">9:41</span><p data-i18n="lockScreen">집중 타이머</p><div class="live-activity"><img src="./assets/tomato.png" width="46" height="44" alt="" loading="lazy"><div class="live-content"><span class="widget-brand">TOMADORO</span><output data-widget-time role="timer" aria-live="off">25:00</output></div><button class="widget-play" data-widget-toggle aria-label="시작" disabled><span class="play-symbol" aria-hidden="true"></span><span class="sr-only" data-widget-label>시작</span></button><div class="live-track"><span id="live-progress"></span></div></div></div><figcaption data-i18n="liveActivity">iPhone 잠금 화면 · 실시간 현황</figcaption></figure>
       </div>
-      <div class="widget-footnote"><button id="widget-reset" class="text-button" data-i18n="widgetReset" disabled>위젯 초기화</button></div><p class="fine-print" data-i18n="deviceSupport">실시간 현황(Live Activities)은 지원되는 기기와 설정에서 사용할 수 있어요.</p>
+      <div class="widget-footnote"><button id="widget-reset" class="text-button" data-i18n="widgetReset" disabled>위젯 초기화</button></div><p class="fine-print" data-i18n="deviceSupport">실시간 현황(Live Activities)은 지원되는 iPhone에서만 제공돼요. Android에서는 홈 화면 위젯을 사용할 수 있어요.</p>
     </section>
     <section class="harvest-section" aria-labelledby="harvest-heading"><div class="harvest-layout section container">
       <div class="harvest-copy" data-reveal><p class="eyebrow" data-i18n="harvestEyebrow">태그 · 집중 기록</p><h2 id="harvest-heading" data-i18n="harvestTitle">집중 기록을
@@ -73,13 +73,15 @@
       <div class="calendar-paper" data-reveal><span class="calendar-clip" aria-hidden="true"></span><div class="calendar-header"><h3 id="calendar-month">TOMADORO</h3><span class="today-label" data-i18n="today">오늘</span></div><div id="calendar-weekdays" class="calendar-weekdays" aria-hidden="true"></div><div id="calendar-grid" class="calendar-grid" role="group" aria-label="오늘의 수확 달력" data-i18n-aria="calendarLabel"></div><div class="calendar-footer"><span id="harvest-total">오늘의 수확 0알</span><div id="harvest-basket" class="harvest-basket" aria-hidden="true"></div></div></div>
     </div></section>
     <section class="details-section section container" aria-labelledby="details-heading"><div class="section-heading" data-reveal><h2 id="details-heading" data-i18n="privacyTitle">이용 안내</h2></div><div class="details-grid">
-      <div data-reveal><span class="detail-number" aria-hidden="true">01</span><h3 data-i18n="localOnly">기기에만 저장</h3><p data-i18n="privacyBody">계정 생성 없이 바로 시작해요. 타이머 설정과 집중 기록은 내 iPhone에 저장돼요. 기기 간 동기화는 제공하지 않아요.</p></div>
-      <div data-reveal><span class="detail-number" aria-hidden="true">02</span><h3 data-i18n="purchaseTitle">무료 이용과 광고 제거</h3><p data-i18n="purchaseBody">타이머와 기록은 무료, 위젯에는 광고가 없어요. 타이머·기록 화면의 배너는 설정에서 ₩2,900 한 번 결제로 영구 제거할 수 있어요. 구독은 없고, 구매 복원도 지원해요.</p></div>
+      <div data-reveal><span class="detail-number" aria-hidden="true">01</span><h3 data-i18n="localOnly">기기에만 저장</h3><p data-i18n="privacyBody">계정 생성 없이 바로 시작해요. 타이머 설정과 집중 기록은 사용 중인 기기에 저장돼요. 기기 간 동기화는 제공하지 않아요.</p></div>
+      <div data-reveal><span class="detail-number" aria-hidden="true">02</span><h3 data-i18n="purchaseTitle">무료 이용과 광고 제거</h3><p data-i18n="purchaseBody">타이머와 기록은 무료, 위젯에는 광고가 없어요. 설정에서 App Store 또는 Google Play 일회성 구매로 배너를 영구 제거할 수 있어요. 구매는 스토어별로 적용되며 구독 없이 구매 복원을 지원해요.</p></div>
       <div data-reveal><span class="detail-number" aria-hidden="true">03</span><h3 data-i18n="languagesTitle">5개 언어 지원</h3><p data-i18n="languagesBody">한국어, 영어, 일본어, 중국어(간체), 중국어(번체)를 지원해요.</p></div>
     </div></section>
-    <section class="closing-section" aria-labelledby="cta-heading"><div class="container closing-inner" data-reveal><h2 id="cta-heading" data-i18n="ctaTitle">iPhone에서 시작하세요.</h2><p data-i18n="ctaBody">집중 타이머와 위젯, 기록을 한 앱에서.</p><a class="store-button" data-store href="https://apps.apple.com/kr/app/id6830413156" aria-label="App Store에서 토마도로 다운로드" data-i18n-aria="storeAria"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-i18n="storeSmall">지금 무료로 다운로드</small><strong data-i18n="storeLarge">App Store</strong></span></a><p class="release-meta" data-i18n="meta">iPhone · iOS 17.0 이상 · 무료 다운로드</p><div class="help-links"><a href="./support.html" data-i18n="helpLink">사용 방법과 문의</a><a href="./privacy.html" data-i18n="privacyLink">개인정보 안내</a></div></div></section>
-    <noscript><p class="container noscript-message">타이머와 수확을 체험하려면 JavaScript를 켜주세요. App Store에서 앱을 바로 다운로드할 수 있어요.</p></noscript>
+    <section class="closing-section" aria-labelledby="cta-heading"><div class="container closing-inner" data-reveal><h2 id="cta-heading" data-i18n="ctaTitle">iPhone과 Android에서
+지금 시작하세요.</h2><p data-i18n="ctaBody">집중 타이머와 위젯, 기록을 한 앱에서.</p><div class="store-buttons"><a class="store-button" data-store href="https://apps.apple.com/kr/app/id6830413156" aria-label="App Store에서 토마도로 다운로드" data-i18n-aria="storeAria"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-i18n="storeSmall">iPhone에서 다운로드</small><strong data-i18n="storeLarge">App Store</strong></span></a><a class="store-button play-store-button" data-play-store href="https://play.google.com/store/apps/details?id=com.pmineq.tomatotime&amp;hl=ko" aria-label="Google Play에서 토마도로 다운로드" data-i18n-aria="playAria"><svg aria-hidden="true"><use href="#google-play"/></svg><span><small data-i18n="playSmall">Android에서 다운로드</small><strong data-i18n="playLarge">Google Play</strong></span></a></div><p class="release-meta" data-i18n="meta">iPhone iOS 17+ · Android 8+ · 무료 다운로드</p><div class="help-links"><a href="./support.html" data-i18n="helpLink">사용 방법과 문의</a><a href="./privacy.html" data-i18n="privacyLink">개인정보 안내</a></div></div></section>
+    <noscript><p class="container noscript-message">타이머와 수확을 체험하려면 JavaScript를 켜주세요. App Store 또는 Google Play에서 앱을 바로 다운로드할 수 있어요.</p></noscript>
   </main>
   <footer class="site-footer container"><a class="footer-brand" href="../">ZENCO<span data-i18n="footer">© 2026 젠코(ZENCO)</span></a><nav class="footer-nav" aria-label="토마도로 안내" data-i18n-aria="navLabel"><a href="./support.html" data-i18n="support">지원</a><a href="./privacy.html" data-i18n="privacy">개인정보처리방침</a></nav><a href="mailto:contact@zenco.top">contact@zenco.top</a><a href="#top" data-i18n="backTop">맨 위로</a></footer>
 </body>
 </html>
+
