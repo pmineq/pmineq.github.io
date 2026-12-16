@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{t as e}from"./auth-return-C4lGdvut.js";location.replace(e(location.href));
