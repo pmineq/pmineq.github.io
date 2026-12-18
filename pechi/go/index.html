@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>pechi · App Store &amp; Google Play</title>
+  <meta name="description" content="디데이와 할 일을 홈 화면에 담고, 귀여운 패브릭 패치로 위젯을 꾸며 보세요.">
+  <link rel="canonical" href="https://zenco.top/pechi/go/">
+  <link rel="image_src" href="https://zenco.top/pechi/pechi-share-v1.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pechi">
+  <meta property="og:url" content="https://zenco.top/pechi/go/">
+  <meta property="og:title" content="pechi · 디데이 위젯 다운로드">
+  <meta property="og:description" content="디데이와 할 일을 홈 화면에 담고, 귀여운 패브릭 패치로 위젯을 꾸며 보세요.">
+  <meta property="og:image" content="https://zenco.top/pechi/pechi-share-v1.jpg">
+  <meta property="og:image:secure_url" content="https://zenco.top/pechi/pechi-share-v1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="pechi 로고와 하늘색 깅엄 고양이 패치">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="pechi · 디데이 위젯 다운로드">
+  <meta name="twitter:description" content="디데이와 할 일을 홈 화면에 담고, 귀여운 패브릭 패치로 위젯을 꾸며 보세요.">
+  <meta name="twitter:image" content="https://zenco.top/pechi/pechi-share-v1.jpg">
+  <meta name="twitter:image:alt" content="pechi 로고와 하늘색 깅엄 고양이 패치">
+  <link rel="icon" href="https://zenco.top/assets/pechi/app-icon.png">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+    main{width:min(100%,520px);padding:28px 20px;text-align:center}
+    img{width:100%;height:auto;display:block}h1{font-size:15px;letter-spacing:.04em;font-weight:600;margin:28px auto 20px}
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    nav a{display:grid;place-items:center;color:white;background:#111;min-width:128px;padding:15px 19px;border-radius:32px;text-decoration:none;font-size:15px;font-weight:600}
+    a:focus-visible{outline:3px solid #3281b2;outline-offset:4px}.about{display:inline-block;color:#545960;padding:18px;font-size:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../pechi-share-v1.jpg" width="1200" height="630" alt="pechi">
+    <h1>D-DAY WIDGET &amp; PATCHES</h1>
+    <nav aria-label="Download pechi">
+      <a id="apple" href="https://apps.apple.com/kr/app/pechi-d-day/id6840905469">App Store</a>
+      <a id="play" href="https://play.google.com/store/apps/details?id=com.zenco.ddays">Google Play</a>
+    </nav>
+    <a class="about" href="../">pechi ↗</a>
+  </main>
+  <script>
+    (() => {
+      const {userAgent,platform,maxTouchPoints}=navigator;
+      const apple=/iPhone|iPad|iPod/i.test(userAgent) || (platform==='MacIntel' && maxTouchPoints>1);
+      const store=/Android/i.test(userAgent)?'play':apple?'apple':null;
+      if (store) location.replace(document.getElementById(store).href);
+    })();
+  </script>
+</body>
+</html>
