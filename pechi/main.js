@@ -18,6 +18,12 @@
       const key = el.dataset.i18n;
       if (htmlKeys.has(key)) el.innerHTML = strings[key]; else el.textContent = strings[key];
     });
+    document.querySelectorAll('[data-badge]').forEach(image => {
+      const store = image.dataset.badge;
+      const file = store === 'appStore' ? `app-store-${code}.svg` : `google-play-${code}.png`;
+      image.alt = strings[store];
+      image.src = `badges/${file}`;
+    });
     document.querySelectorAll('[data-shot]').forEach((image, i) => {
       image.src = assetData[`assets/screenshots/${code}/${image.dataset.shot}.webp`];
       image.alt = strings[['shot1','shot2','shot3'][i]];
