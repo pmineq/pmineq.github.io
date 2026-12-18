@@ -28,6 +28,12 @@ const base = process.env.ZENCO_URL || 'http://127.0.0.1:8769/';
     await expectPreview('/tomadoro/icon.png', 'TOMADORO / 02');
     if (process.env.ZENCO_PREVIEW_CAPTURE) await page.screenshot({ path: process.env.ZENCO_PREVIEW_CAPTURE });
     console.log('PASS TOMADORO shows its own icon and label');
+    const loafmew = page.locator('[data-preview="loafmew"]');
+    assert.equal(await loafmew.count(), 1);
+    assert.equal(await loafmew.getAttribute('href'), '/apps/loafmew/');
+    await loafmew.hover();
+    await expectPreview('/apps/loafmew/assets/app-icon.png', 'LOAFMEW / 03');
+    console.log('PASS Loafmew links to the game introduction with its own icon and label');
     for (let i = 0; i < 3; i++) {
       await zencut.hover(); await tomadoro.hover();
     }
@@ -53,6 +59,11 @@ const base = process.env.ZENCO_URL || 'http://127.0.0.1:8769/';
       return image.complete && image.naturalWidth > 0;
     });
     assert.equal(await phone.locator('.hover-preview').evaluate(e => getComputedStyle(e).display), 'none');
+    assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await phone.locator('[data-preview="loafmew"]').click();
+    await phone.waitForURL(new URL('/apps/loafmew/', base).href);
+    assert.equal(await phone.locator('a[href="https://apps.apple.com/app/id6837065833"]').count(), 1);
+    assert.ok(await phone.locator('a[href="/loafmew/?lang=ko"]').count() > 0);
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     console.log('PASS mobile keeps the inline app icon and has no floating preview or overflow');
     await mobile.close();
