@@ -15,14 +15,14 @@ h1,h2{text-wrap:balance}
 html:not([lang=ko]) .hero h1{letter-spacing:-.035em}
 html:not([lang=ko]) .chapter h2,html:not([lang=ko]) .return-copy h2{letter-spacing:-.025em}
 html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] .chapter-copy>p:not(.eyebrow),html[lang=ko] .return-copy>p:not(.eyebrow){word-break:keep-all}
-.hero-actions{flex-wrap:wrap;gap:12px}
-.hero-actions .button{padding-inline:21px;text-align:center;line-height:1.35}
-.hero-actions .web-link{background:transparent;color:var(--accent);border-color:#a4bca9}
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;max-width:460px}
+.hero-actions .button{padding:13px 10px;text-align:center;text-wrap:balance;line-height:1.35}
+.hero-actions .web-link{grid-column:1/-1;background:transparent;color:var(--accent);border-color:#a4bca9}
 .hero-actions .web-link:hover{background:#e5eee3;border-color:var(--accent)}
 .hero-copy>.text-link{display:inline-flex;align-items:center;gap:7px;padding:12px 0 6px;margin-top:6px;font-size:14px}
 .hero-copy>.text-link::after{content:"↓";font-weight:500}
-@media(max-width:700px){.hero-actions{gap:10px}.hero-actions .button{padding-inline:15px;font-size:14px;min-height:50px}.hero-copy>.text-link{margin-top:4px}}
-@media(max-width:380px){.hero-actions .button{padding-inline:12px}}
+@media(max-width:700px){.hero-actions{margin-inline:auto;gap:10px}.hero-actions .button{padding:10px 6px;font-size:14px;min-height:50px}.hero-copy>.text-link{margin-top:4px}}
+@media(max-width:360px){.hero-actions .button{padding-inline:4px;font-size:13px}}
 .eyebrow{line-height:1.6}
 .tool-list>div{grid-template-columns:minmax(90px,110px) minmax(0,1fr)}
 .tool-list dt,.tool-list dd{min-width:0;overflow-wrap:anywhere}
