@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <meta name="robots" content="noindex">
+  <title>Loafmew · App Store &amp; Google Play</title>
+  <meta name="description" content="같은 숫자의 고양이를 합쳐 60개 레벨에 도전해 보세요. 앱으로 받거나 웹에서 바로 플레이할 수 있어요.">
+  <link rel="canonical" href="https://zenco.top/loafmew/go/">
+  <link rel="icon" href="/loafmew/favicon.png">
+  <link rel="image_src" href="https://zenco.top/loafmew/go/share.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Loafmew">
+  <meta property="og:title" content="Loafmew · 고양이 합치기">
+  <meta property="og:description" content="같은 숫자의 고양이를 합쳐 60개 레벨에 도전해 보세요.">
+  <meta property="og:url" content="https://zenco.top/loafmew/go/">
+  <meta property="og:image" content="https://zenco.top/loafmew/go/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Loafmew 고양이 퍼즐의 8, 32, 128 타일">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loafmew · 고양이 합치기">
+  <meta name="twitter:description" content="App Store · Google Play · Web">
+  <meta name="twitter:image" content="https://zenco.top/loafmew/go/share.jpg">
+  <style>
+    @font-face{font-family:Nunito;src:url(/loafmew/nunito-black.ttf);font-weight:900;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f6f7ef;color:#244b3d;font-family:system-ui,sans-serif;text-align:center}
+    main{width:min(420px,100%);padding:32px 20px}
+    img{display:block;margin:auto;border-radius:24%;box-shadow:0 8px 22px #244b3d16}
+    h1{margin:16px 0 0;font:900 48px/1.1 Nunito,sans-serif;letter-spacing:-2px}
+    h1 span{color:#81a58b}
+    p{margin:8px 0 32px;font-size:16px;color:#486c59;text-wrap:balance}
+    nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    a{display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;color:inherit;font-weight:600}
+    nav a{border-radius:13px;background:#315e49;color:white;padding:12px 6px}
+    nav a:hover{background:#214734}
+    #web{grid-column:1/-1;background:transparent;color:#315e49;border:1px solid #a4bca9}
+    #web:hover{background:#e5eee3}
+    #about{margin:8px auto 0;width:fit-content;font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a4bca9}
+    a:focus-visible{outline:3px solid #639a78;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/apps/loafmew/assets/app-icon.png" width="120" height="120" alt="">
+    <h1>loafmew<span>.</span></h1>
+    <p id="genre">고양이 합치기 퍼즐</p>
+    <nav aria-label="Loafmew">
+      <a id="apple" href="https://apps.apple.com/app/id6837065833">App Store</a>
+      <a id="play" href="https://play.google.com/store/apps/details?id=com.loafmew.game">Google Play</a>
+      <a id="web" href="/loafmew/">웹에서 플레이</a>
+    </nav>
+    <a id="about" href="/apps/loafmew/">게임 살펴보기</a>
+  </main>
+  <script>
+    (() => {
+      const {userAgent, platform, maxTouchPoints} = navigator;
+      if (/bot\b|crawler|spider|facebookexternalhit|kakaotalk-scrap/i.test(userAgent)) return;
+      const ios = /iPhone|iPad|iPod/i.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1);
+      const store = /Android/i.test(userAgent) ? 'play' : ios ? 'apple' : null;
+      if (store) location.replace(document.getElementById(store).href);
+    })();
+  </script>
+  <script type="module">
+    import {preferredLocale} from '/apps/loafmew/locales/locale.mjs';
+    const lang = preferredLocale({query: new URLSearchParams(location.search).get('lang')});
+    const web = document.getElementById('web');
+    const about = document.getElementById('about');
+    web.href = '/loafmew/?lang=' + lang;
+    if (lang !== 'ko') {
+      about.href = '/apps/loafmew/' + lang + '/';
+      try {
+        const response = await fetch('/apps/loafmew/locales/' + lang + '.json');
+        if (response.ok) {
+          const {site} = await response.json();
+          document.documentElement.lang = lang;
+          document.getElementById('genre').textContent = site.genre;
+          web.textContent = site.play;
+          about.textContent = site.explore;
+        }
+      } catch { /* Keep all four links usable if translations are offline. */ }
+    }
+  </script>
+</body>
+</html>
